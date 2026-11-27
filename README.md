@@ -17,9 +17,11 @@ always possible to produce all event sequences a workflow could generate, but
 a comprehensive unit test suite should provide a good enough coverage to detect
 workflow changes that may potentially result in non-deterministic errors.
 
-## Usage
+## Examples
 
-See an [example](./example/) on how to set up replay testing.
+- See an [example](./example/) on how to set up replay testing.
+- See [replaytests](./replaytests/) for examples of how replay suite detects
+non-deterministic changes.
 
 ## Generating histories from unit tests
 
