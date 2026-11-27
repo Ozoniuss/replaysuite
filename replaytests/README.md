@@ -11,6 +11,8 @@ non-deterministic changes.
 
 ## Non-deterministic code changes
 
+- [Adding an activity call to the workflow](./activityadded/)
+- [Removing an activity call from the workflow](./activityremoved/)
 - [Renaming an activity called by the workflow](./activitynamechanged/)
 - [Changing a timer's duration from zero (SDK specific)](./timerchangedfromzero/)
 - [Changing a timer's duration to zero (SDK specific)](./timerchangedtozero/)
