@@ -1,0 +1,17 @@
+name: replaytests-diffs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  diffs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check replaytests READMEs properly include diffs for each scenario
+        run: |
+          ./replaytests/generate_diffs.sh
+          git diff --exit-code -- replaytests
