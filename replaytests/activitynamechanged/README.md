@@ -1,12 +1,7 @@
 # Activity name changed
 
-The workflow keeps the same logic, but the activity it executes is renamed from
-`ChargeCard` to `ChargeCustomer`.
-
-Activities registered without an explicit name use the function name as their
-activity type. The history recorded by v1 contains an `ActivityTaskScheduled`
-event for `ChargeCard`, while v2 schedules `ChargeCustomer` at the same point.
-Replaying the v1 history against v2 fails with a nondeterminism error.
+Changing the name of an activity called by a workflow can lead to NDEs. In this
+example, `ChargeCard` is renamed to `ChargeCustomer`.
 
 ```diff
 --- v1/workflow.go
