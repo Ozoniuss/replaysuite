@@ -111,7 +111,7 @@ func (s *ReplaySuite) Replay(r io.Reader) error {
 			})
 		}
 	}
-	if s.CollectAllFailures && len(replayErrors) == 0 {
+	if s.CollectAllFailures && len(replayErrors) > 0 {
 		return replayErrors
 	}
 	return nil
