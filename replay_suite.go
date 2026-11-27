@@ -12,6 +12,16 @@ import (
 )
 
 type ReplaySuite struct {
+	// If set, Replay will collect one failure for each history that failed
+	// to replay, instead of stopping at the first failure.
+	//
+	// The returned error will be of type ReplayErrors, and each individual
+	// failure will be of type ReplayHistoryError.
+	//
+	// If unset, Replay() will just returned a wrapped error of the first
+	// failure.
+	CollectAllFailures bool
+
 	workflows map[string]any
 }
 
@@ -59,6 +69,8 @@ func (s *ReplaySuite) RegisterWithOptions(w any, options RegisterOptions) {
 
 // Replay runs the replay tests against a target archive.
 func (s *ReplaySuite) Replay(r io.Reader) error {
+	var replayErrors ReplayErrors
+
 	tr := tar.NewReader(r)
 	for {
 		hdr, err := tr.Next()
@@ -90,8 +102,51 @@ func (s *ReplaySuite) Replay(r io.Reader) error {
 		replayer := worker.NewWorkflowReplayer()
 		replayer.RegisterWorkflow(wf)
 		if err := replayer.ReplayWorkflowHistory(nil, hist); err != nil {
-			return fmt.Errorf("replaying %s: %w", hdr.Name, err)
+			if !s.CollectAllFailures {
+				return fmt.Errorf("replaying %s: %w", hdr.Name, err)
+			}
+			replayErrors = append(replayErrors, ReplayHistoryError{
+				Path: hdr.Name,
+				Err:  err,
+			})
 		}
 	}
+	if s.CollectAllFailures && len(replayErrors) == 0 {
+		return replayErrors
+	}
 	return nil
+}
+
+// ReplayHistoryError is used to store data about a single history replay
+// failure.
+type ReplayHistoryError struct {
+	Path string
+	Err  error
+}
+
+func (e ReplayHistoryError) Error() string {
+	return "replaying " + e.Path + ": " + e.Err.Error()
+}
+
+func (e ReplayHistoryError) Unwrap() error {
+	return e.Err
+}
+
+// ReplayErrors is only returned when CollectAllFailures is enabled.
+type ReplayErrors []ReplayHistoryError
+
+func (e ReplayErrors) Error() string {
+	msgs := make([]string, len(e))
+	for i, re := range e {
+		msgs[i] = re.Error()
+	}
+	return strings.Join(msgs, "\n")
+}
+
+func (e ReplayErrors) Unwrap() []error {
+	errs := make([]error, len(e))
+	for i, re := range e {
+		errs[i] = re
+	}
+	return errs
 }
