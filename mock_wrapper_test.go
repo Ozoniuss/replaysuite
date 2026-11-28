@@ -10,8 +10,8 @@ import (
 
 func publicMethodNames(t reflect.Type) []string {
 	names := make([]string, 0, t.NumMethod())
-	for i := 0; i < t.NumMethod(); i++ {
-		names = append(names, t.Method(i).Name)
+	for method := range t.Methods() {
+		names = append(names, method.Name)
 	}
 	return names
 }
