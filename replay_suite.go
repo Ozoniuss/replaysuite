@@ -64,7 +64,6 @@ func (s *ReplaySuite) RegisterWithOptions(w any, options RegisterOptions) {
 		panic(fmt.Sprintf("a function resolving to identifier %q is already registered", key))
 	}
 	s.workflows[key] = w
-	fmt.Println(key)
 }
 
 // Replay runs the replay tests against a target archive.

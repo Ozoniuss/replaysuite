@@ -1,0 +1,28 @@
+name: example-tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  TEMPORAL_CLI_VERSION: 1.10.1
+
+jobs:
+  example-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: example/go.mod
+          cache-dependency-path: example/go.sum
+
+      - name: Install Temporal CLI
+        run: |
+          curl -sSf https://temporal.download/cli.sh | sh -s -- --version "$TEMPORAL_CLI_VERSION"
+          echo "$HOME/.temporalio/bin" >> "$GITHUB_PATH"
+
+      - name: Run example tests
+        run: ./example/run.sh
