@@ -12,6 +12,8 @@ import (
 	activityadded "github.com/Ozoniuss/replaysuite/replaytests/activityadded/v2"
 	activitynamechanged "github.com/Ozoniuss/replaysuite/replaytests/activitynamechanged/v2"
 	activityremoved "github.com/Ozoniuss/replaysuite/replaytests/activityremoved/v2"
+	loopiterationschanged "github.com/Ozoniuss/replaysuite/replaytests/loopiterationschanged/v2"
+	newbranchonactivityresult "github.com/Ozoniuss/replaysuite/replaytests/newbranchonactivityresult/v2"
 	timerchangedfromzero "github.com/Ozoniuss/replaysuite/replaytests/timerchangedfromzero/v2"
 	timerchangedtozero "github.com/Ozoniuss/replaysuite/replaytests/timerchangedtozero/v2"
 )
@@ -38,6 +40,12 @@ func TestReplay(t *testing.T) {
 	})
 	suite.RegisterWithOptions(activitynamechanged.SampleWorkflow, replaysuite.RegisterOptions{
 		WorkflowFolder: "github.com/Ozoniuss/replaysuite/replaytests/activitynamechanged/v1.SampleWorkflow",
+	})
+	suite.RegisterWithOptions(loopiterationschanged.SampleWorkflow, replaysuite.RegisterOptions{
+		WorkflowFolder: "github.com/Ozoniuss/replaysuite/replaytests/loopiterationschanged/v1.SampleWorkflow",
+	})
+	suite.RegisterWithOptions(newbranchonactivityresult.SampleWorkflow, replaysuite.RegisterOptions{
+		WorkflowFolder: "github.com/Ozoniuss/replaysuite/replaytests/newbranchonactivityresult/v1.SampleWorkflow",
 	})
 	suite.RegisterWithOptions(timerchangedfromzero.SampleWorkflow, replaysuite.RegisterOptions{
 		WorkflowFolder: "github.com/Ozoniuss/replaysuite/replaytests/timerchangedfromzero/v1.SampleWorkflow",
